@@ -1,0 +1,47 @@
+.reveal {
+  position: relative;
+  display: flex;
+  color: #2a4d92;
+  font-size: 2.5rem;
+  letter-spacing: 3px;
+  white-space: pre;
+
+  span {
+    opacity: 0;
+    transform: scale(0);
+    animation: fade-in 1.9s forwards;
+  }
+
+  &::before {
+    left: 50%;
+    animation: slide-left 1.5s cubic-bezier(0.7, -0.6, 0.3, 1.5) forwards;
+  }
+
+  &::after {
+    right: 50%;
+    animation: slide-right 1.5s cubic-bezier(0.7, -0.6, 0.3, 1.5) forwards;
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-left {
+  to {
+    left: -6%;
+    opacity: 1;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes slide-right {
+  to {
+    right: -6%;
+    opacity: 1;
+    transform: scale(0.9);
+  }
+}
